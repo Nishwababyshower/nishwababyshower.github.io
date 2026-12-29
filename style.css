@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@400;600;700;900&family=Noto+Serif+Devanagari&display=swap');
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:#e4d8c7;color:#71352f;font-family:'Noto Serif Gujarati',serif}main{max-width:600px;margin:auto}section{position:relative;isolation:isolate;min-height:100svh;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(48px,8vh,82px) 6% 24px;background:#fcf5ec}section:before{content:'';position:absolute;inset:0;background:url('assets/paper.svg');opacity:.17;z-index:-1}.copy{position:relative;z-index:2;width:100%;margin:auto 0}.copy p{font-size:clamp(17px,4.5vw,25px);line-height:1.65;margin:.65em 0}.copy .small{font-size:clamp(13px,3.5vw,19px)}.copy .mantra{font-family:'Noto Serif Devanagari',serif;font-size:clamp(13px,3.5vw,19px)}h1{font-size:clamp(36px,9vw,64px);line-height:1.25;margin:.1em 0;font-weight:900}h2{font-size:clamp(25px,6.5vw,39px);line-height:1.4;margin:.35em 0;font-weight:900}.olive{color:#51573a}.gold{color:#98601e}.ornament{color:#8d5140;font-size:24px}.ganesha{height:58px;width:auto;object-fit:contain}.stage{position:relative;width:100%;height:clamp(180px,34vh,330px);flex:none;display:grid;place-items:end center;z-index:1}.stage img{max-height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent,black 7%,black 92%,transparent);opacity:0;transform:translateY(90px);filter:blur(7px)}.arrived .stage img{animation:rise 2.5s ease-out forwards}#page5.arrived .stage img{animation:rise 2.5s ease-out forwards,float 4s 2.5s ease-in-out infinite}.chakra{position:absolute;z-index:-1;width:112%;max-width:650px;left:50%;top:42%;transform:translate(-50%,-50%);opacity:.12;pointer-events:none}.chakra g{transform-origin:200px 200px;animation:spin var(--speed) linear infinite;animation-direction:var(--direction)}.next{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:30px;color:#71352f;text-decoration:none;z-index:5}.dense .copy p{font-size:clamp(15px,3.9vw,22px);line-height:1.6}.dense .stage{height:clamp(155px,26vh,260px)}.dense h2{font-size:clamp(24px,6vw,35px)}.js .write{visibility:hidden}.js .write.reveal{visibility:visible}.js .write span{opacity:0;transition:opacity .35s}.js .write span.on{opacity:1}@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes float{50%{transform:translateY(-12px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.stage img{opacity:1;transform:none;filter:none}.js .write,.js .write span{visibility:visible;opacity:1}}
+
+html:not(.js) .stage img{opacity:1;transform:none;filter:none}
+/* Temple heritage update */
+section{padding:clamp(65px,9vh,95px) 7% 38px;background:radial-gradient(ellipse at 50% 65%,#fffaf0,#faf2e5 75%,#f3e6d2);min-height:100svh}
+section:after{display:none}.stage{height:clamp(235px,43vh,410px);width:100%;margin-top:8px}.dense .stage{height:clamp(210px,34vh,340px)}.stage img{width:auto;max-width:100%;mix-blend-mode:normal;mask-image:none;filter:blur(7px);object-fit:contain}.chakra{opacity:.16}.bell{position:absolute;top:-8px;width:clamp(45px,12%,75px);z-index:3;transform-origin:50% 0;animation:sway 4s ease-in-out infinite;pointer-events:none}.bell.left{left:2%}.bell.right{right:2%;animation-delay:-2s}.lotus{position:absolute;bottom:12px;width:22%;max-width:115px;z-index:3;pointer-events:none}.lotus.left{left:0}.lotus.right{right:0}.diya{position:absolute;bottom:10px;width:48px;height:17px;background:linear-gradient(#f6d68a,#9d6026);border-radius:0 0 50% 50%;z-index:4;pointer-events:none}.diya.left{left:7%}.diya.right{right:7%}.diya:before{content:'';position:absolute;left:19px;bottom:14px;width:10px;height:22px;border-radius:70% 30% 65% 35%;background:radial-gradient(at 50% 80%,#fffbd1,#ffc34e 55%,#e98024);box-shadow:0 0 16px #ffb54b;transform-origin:bottom;animation:flicker .8s ease-in-out infinite alternate}.petal{position:absolute;top:-20px;left:var(--x);width:9px;height:14px;border-radius:80% 15% 80% 20%;background:#d99b9d;opacity:.38;pointer-events:none;z-index:1;animation:fall var(--duration) var(--delay) linear infinite}.next{bottom:5px}.copy{margin:auto 0}.copy p{margin:.42em 0}@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}@keyframes flicker{to{transform:scale(.85,1.12) rotate(7deg)}}@keyframes fall{to{transform:translate(35px,115vh) rotate(300deg)}}
+
+/* Fix: constrain artwork to its own explicit grid area, never crop it. */
+.stage, .dense .stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 0;
+  min-width: 0;
+}
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
